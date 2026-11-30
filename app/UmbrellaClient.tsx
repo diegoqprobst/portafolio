@@ -66,12 +66,12 @@ function Colibri({ className }: { className?: string }) {
 }
 
 const CONTENTS = [
-  { no: "01", href: "#moving-plate", en: "Moving plate", es: "Lámina en movimiento" },
-  { no: "02", href: "#work", en: "Selected work", es: "Trabajo seleccionado" },
-  { no: "03", href: "#prototypes", en: "Prototypes", es: "Prototipos" },
-  { no: "04", href: "#practice", en: "Practice", es: "Práctica" },
-  { no: "05", href: "#record", en: "Record", es: "Registro" },
-  { no: "06", href: "#schedule", en: "Schedule", es: "Calendario" },
+  { no: "01", href: "#work", en: "Selected work", es: "Trabajo seleccionado" },
+  { no: "02", href: "#prototypes", en: "Prototypes", es: "Prototipos" },
+  { no: "03", href: "#practice", en: "Practice", es: "Práctica" },
+  { no: "04", href: "#record", en: "Record", es: "Registro" },
+  { no: "05", href: "#schedule", en: "Schedule", es: "Calendario" },
+  { no: "06", href: "#moving-plate", en: "Moving plate", es: "Lámina en movimiento" },
   { no: "07", href: "#contact", en: "Contact", es: "Contacto" },
 ];
 
@@ -241,9 +241,6 @@ export default function UmbrellaClient() {
             Diego Quinde
           </a>
           <div className="u-run-nav">
-            <a href="#moving-plate">
-              <T en="Player" es="Reproductor" />
-            </a>
             <a href="#work">
               <T en="Work" es="Trabajo" />
             </a>
@@ -252,6 +249,9 @@ export default function UmbrellaClient() {
             </a>
             <a href="#record">
               <T en="Record" es="Registro" />
+            </a>
+            <a href="#moving-plate">
+              <T en="Player" es="Reproductor" />
             </a>
             <Link href="/lumen" className="u-run-studio">
               Lumen Studio
@@ -325,78 +325,6 @@ export default function UmbrellaClient() {
             </div>
           </div>
         </header>
-
-        {/* ── 01 · Lámina en movimiento ── */}
-        <span className="u-reg" aria-hidden="true" />
-        <section className="u-section u-section--sheet" id="moving-plate">
-          <div className="u-sheet">
-            <div className="u-head u-rise">
-              <span className="u-head-no" aria-hidden="true">
-                01
-              </span>
-              <div>
-                <h2 className="u-h2">
-                  <T en="A plate that moves." es="Una lámina que se mueve." />
-                </h2>
-                <p className="u-lede u-head-sub">
-                  <T
-                    en="Kelvin, a Video.js player I designed for reviewing light. It plays with one row of controls; pause it and the frame becomes an instrument: a loupe, a drafting crosshair and tools that compare two points in stops, measure areas and lengths, and map the exposure."
-                    es="Kelvin, un reproductor Video.js que diseñé para revisar la luz. Se reproduce con una sola fila de controles; al pausar, el fotograma se vuelve un instrumento: una lupa, una retícula de dibujo y herramientas que comparan dos puntos en pasos f, miden áreas y longitudes y mapean la exposición."
-                  />
-                </p>
-              </div>
-            </div>
-
-            <figure className="u-moving u-rise">
-              <KelvinPlayer />
-              <figcaption className="u-exhibit-cap">
-                <span>
-                  <T en="Plate 01 · in motion" es="Lámina 01 · en movimiento" />
-                </span>
-                <span>
-                  <T en="Own footage · pause, then move over the picture" es="Toma propia · pausa y mueve el cursor sobre la imagen" />
-                </span>
-                <Link href="/kelvin">
-                  <T en="How it works" es="Cómo funciona" />
-                </Link>
-              </figcaption>
-            </figure>
-
-            <table className="u-spec u-moving-spec u-rise">
-              <tbody>
-                <tr>
-                  <th scope="row">
-                    <T en="Player" es="Reproductor" />
-                  </th>
-                  <td>Kelvin · <T en="Video.js 10 skin, designed and built by me" es="piel para Video.js 10, diseñada y construida por mí" /></td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <T en="Format" es="Formato" />
-                  </th>
-                  <td>{process.env.NEXT_PUBLIC_KELVIN_MUX_PLAYBACK_ID ? "HLS · Mux · 1920×1080" : "MP4 · H.264 · 1280×720"}</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <T en="Runtime" es="Duración" />
-                  </th>
-                  <td>0:25</td>
-                </tr>
-                <tr>
-                  <th scope="row">
-                    <T en="Controls" es="Controles" />
-                  </th>
-                  <td>
-                    <T
-                      en="Space plays · X aims the loupe · Enter pins a note · Esc steps back"
-                      es="Espacio reproduce · X apunta la lupa · Enter fija una nota · Esc retrocede"
-                    />
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
 
         {/* ── Banda de especificación ── */}
         <section className="u-spec-band" aria-label="Specification">
@@ -524,13 +452,13 @@ export default function UmbrellaClient() {
           </div>
         </section>
 
-        {/* ── 02 · Trabajo seleccionado ── */}
+        {/* ── 01 · Trabajo seleccionado ── */}
         <span className="u-reg" aria-hidden="true" />
         <section className="u-section" id="work">
           <div className="u-sheet">
             <div className="u-head u-rise">
               <span className="u-head-no" aria-hidden="true">
-                02
+                01
               </span>
               <div>
                 <h2 className="u-h2">
@@ -593,13 +521,13 @@ export default function UmbrellaClient() {
           </div>
         </section>
 
-        {/* ── 03 · Prototipos ── */}
+        {/* ── 02 · Prototipos ── */}
         <span className="u-reg" aria-hidden="true" />
         <section className="u-section" id="prototypes">
           <div className="u-sheet">
             <div className="u-head u-rise">
               <span className="u-head-no" aria-hidden="true">
-                03
+                02
               </span>
               <div>
                 <h2 className="u-h2">
@@ -667,13 +595,13 @@ export default function UmbrellaClient() {
           </div>
         </section>
 
-        {/* ── 04 · Práctica ── */}
+        {/* ── 03 · Práctica ── */}
         <span className="u-reg" aria-hidden="true" />
         <section className="u-section u-section--ink" id="practice">
           <div className="u-sheet">
             <div className="u-head u-rise">
               <span className="u-head-no" aria-hidden="true">
-                04
+                03
               </span>
               <div>
                 <h2 className="u-h2">
@@ -805,13 +733,13 @@ export default function UmbrellaClient() {
           </div>
         </section>
 
-        {/* ── 05 · Registro ── */}
+        {/* ── 04 · Registro ── */}
         <span className="u-reg" aria-hidden="true" />
         <section className="u-section" id="record">
           <div className="u-sheet">
             <div className="u-head u-rise">
               <span className="u-head-no" aria-hidden="true">
-                05
+                04
               </span>
               <div>
                 <h2 className="u-h2">
@@ -866,13 +794,13 @@ export default function UmbrellaClient() {
           </div>
         </section>
 
-        {/* ── 06 · Calendario ── */}
+        {/* ── 05 · Calendario ── */}
         <span className="u-reg" aria-hidden="true" />
         <section className="u-section" id="schedule">
           <div className="u-sheet">
             <div className="u-head u-rise">
               <span className="u-head-no" aria-hidden="true">
-                06
+                05
               </span>
               <div>
                 <h2 className="u-h2">
@@ -907,6 +835,78 @@ export default function UmbrellaClient() {
             <p className="u-note u-rise">
               <T en="Writing: first posts coming soon." es="Blog: primeros posts muy pronto." />
             </p>
+          </div>
+        </section>
+
+        {/* ── 06 · Lámina en movimiento ── */}
+        <span className="u-reg" aria-hidden="true" />
+        <section className="u-section u-section--sheet" id="moving-plate">
+          <div className="u-sheet">
+            <div className="u-head u-rise">
+              <span className="u-head-no" aria-hidden="true">
+                06
+              </span>
+              <div>
+                <h2 className="u-h2">
+                  <T en="A plate that moves." es="Una lámina que se mueve." />
+                </h2>
+                <p className="u-lede u-head-sub">
+                  <T
+                    en="Kelvin, a Video.js player I designed for reviewing light. It plays with one row of controls; pause it and the frame becomes an instrument: a loupe, a drafting crosshair and tools that compare two points in stops, measure areas and lengths, and map the exposure."
+                    es="Kelvin, un reproductor Video.js que diseñé para revisar la luz. Se reproduce con una sola fila de controles; al pausar, el fotograma se vuelve un instrumento: una lupa, una retícula de dibujo y herramientas que comparan dos puntos en pasos f, miden áreas y longitudes y mapean la exposición."
+                  />
+                </p>
+              </div>
+            </div>
+
+            <figure className="u-moving u-rise">
+              <KelvinPlayer />
+              <figcaption className="u-exhibit-cap">
+                <span>
+                  <T en="Plate 06 · in motion" es="Lámina 06 · en movimiento" />
+                </span>
+                <span>
+                  <T en="Own footage · pause, then move over the picture" es="Toma propia · pausa y mueve el cursor sobre la imagen" />
+                </span>
+                <Link href="/kelvin">
+                  <T en="How it works" es="Cómo funciona" />
+                </Link>
+              </figcaption>
+            </figure>
+
+            <table className="u-spec u-moving-spec u-rise">
+              <tbody>
+                <tr>
+                  <th scope="row">
+                    <T en="Player" es="Reproductor" />
+                  </th>
+                  <td>Kelvin · <T en="Video.js 10 skin, designed and built by me" es="piel para Video.js 10, diseñada y construida por mí" /></td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <T en="Format" es="Formato" />
+                  </th>
+                  <td>{process.env.NEXT_PUBLIC_KELVIN_MUX_PLAYBACK_ID ? "HLS · Mux · 1920×1080" : "MP4 · H.264 · 1280×720"}</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <T en="Runtime" es="Duración" />
+                  </th>
+                  <td>0:25</td>
+                </tr>
+                <tr>
+                  <th scope="row">
+                    <T en="Controls" es="Controles" />
+                  </th>
+                  <td>
+                    <T
+                      en="Space plays · X aims the loupe · Enter pins a note · Esc steps back"
+                      es="Espacio reproduce · X apunta la lupa · Enter fija una nota · Esc retrocede"
+                    />
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </section>
 
