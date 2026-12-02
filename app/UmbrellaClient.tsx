@@ -13,6 +13,7 @@ const KelvinPlayer = dynamic(() => import("./kelvin/KelvinPlayer"), { ssr: false
 import { FEATURED_WORK } from "@/lib/featured-work";
 import { HACKATHONS } from "@/lib/hackathons";
 import ZoomPlates from "./ZoomPlates";
+import CoverReel from "./CoverReel";
 
 // Raíz umbrella de diegoquinde.com — el folleto de exposición técnica.
 // Una sola narrativa impresa: portada de tinta plana, banda de especificación,
@@ -324,6 +325,7 @@ export default function UmbrellaClient() {
               </p>
             </div>
           </div>
+          <CoverReel />
         </header>
 
         {/* ── Banda de especificación ── */}

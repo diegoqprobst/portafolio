@@ -6,8 +6,8 @@
    ========================================================================== */
 
 .uz {
-  --uz-orange: #DF9F40;
-  --uz-blue: #14244F;
+  --uz-orange: var(--u-orange, #DF9F40);
+  --uz-blue: var(--u-ink, #14244F);
   position: relative;
   background: var(--u-paper);
   color: var(--u-ink);

@@ -447,7 +447,7 @@ html:has(.umbra), html:has(.umbra) body { background: var(--u-ink); }
   letter-spacing: 0.13em;
   text-transform: uppercase;
 }
-.u-contents .no { color: var(--u-orange); font-family: var(--u-display); font-weight: 900; }
+.u-contents .no { color: var(--u-orange-deep); font-family: var(--u-display); font-weight: 900; }
 .u-contents .dots {
   flex: 1;
   height: 1px;
@@ -461,11 +461,11 @@ html:has(.umbra), html:has(.umbra) body { background: var(--u-ink); }
 .u-act {
   display: block;
   background: var(--u-orange);
-  color: var(--u-white);
+  color: var(--u-on-orange, var(--u-white));
   padding: 20px 22px 22px;
   transition: background 0.18s var(--u-ease), transform 0.18s var(--u-ease);
 }
-.u-act:hover { background: var(--u-orange-deep); transform: translate(-2px, -2px); }
+.u-act:hover { background: var(--u-orange-deep); color: var(--u-white); transform: translate(-2px, -2px); }
 .u-act:active { transform: none; }
 .u-act-t {
   display: block;
@@ -476,11 +476,11 @@ html:has(.umbra), html:has(.umbra) body { background: var(--u-ink); }
   line-height: 1.05;
   letter-spacing: -0.005em;
 }
-.u-act-d { display: block; margin-top: 8px; font-size: 0.82rem; line-height: 1.5; color: var(--u-white); }
+.u-act-d { display: block; margin-top: 8px; font-size: 0.82rem; line-height: 1.5; color: inherit; }
 .u-act-m {
   margin-top: 14px;
   display: inline-block;
-  border-bottom: 2px solid var(--u-white);
+  border-bottom: 2px solid currentColor;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -562,7 +562,7 @@ a.u-exhibit:hover .u-exhibit-t { color: var(--u-ink-deep); }
   z-index: 2;
   left: 0; top: 0;
   background: var(--u-orange);
-  color: var(--u-white);
+  color: var(--u-on-orange, var(--u-white));
   font-family: var(--u-display);
   font-weight: 900;
   font-size: 0.74rem;
@@ -832,7 +832,7 @@ a.u-exhibit:hover .u-exhibit-t { color: var(--u-ink-deep); }
 .u-submit {
   width: 100%;
   background: var(--u-orange);
-  color: var(--u-white);
+  color: var(--u-on-orange, var(--u-white));
   border: 0;
   border-radius: 0;
   padding: 15px 18px;
@@ -844,7 +844,7 @@ a.u-exhibit:hover .u-exhibit-t { color: var(--u-ink-deep); }
   cursor: pointer;
   transition: background 0.18s var(--u-ease), color 0.18s var(--u-ease);
 }
-.u-submit:hover:not(:disabled) { background: var(--u-orange-deep); }
+.u-submit:hover:not(:disabled) { background: var(--u-orange-deep); color: var(--u-white); }
 .u-submit:disabled { opacity: 0.55; cursor: progress; }
 .u-form-msg { margin-top: 14px; font-size: 0.88rem; }
 .u-form-msg[data-state="error"] { color: var(--u-orange-tint); }
@@ -921,11 +921,11 @@ a.u-exhibit:hover .u-exhibit-t { color: var(--u-ink-deep); }
   border: 0;
   border-radius: 0;
   background-color: var(--u-orange);
-  color: var(--u-white);
+  color: var(--u-on-orange, var(--u-white));
   transition: background-color 0.18s var(--u-ease);
 }
 .u-player .video-js:hover .vjs-big-play-button,
-.u-player .video-js .vjs-big-play-button:focus { background-color: var(--u-orange-deep); }
+.u-player .video-js .vjs-big-play-button:focus { background-color: var(--u-orange-deep); color: var(--u-white); }
 .u-player .video-js .vjs-big-play-button .vjs-icon-placeholder::before { font-size: 2.1em; }
 
 /* La barra de control es el pie de la lámina: se ve siempre, también antes
@@ -1013,7 +1013,7 @@ a.u-exhibit:hover .u-exhibit-t { color: var(--u-ink-deep); }
 .u-player .video-js .vjs-menu li.vjs-selected,
 .u-player .video-js .vjs-menu li:hover {
   background-color: var(--u-orange);
-  color: var(--u-white);
+  color: var(--u-on-orange, var(--u-white));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1072,4 +1072,22 @@ a.u-exhibit:hover .u-exhibit-t { color: var(--u-ink-deep); }
   .umbra { background: var(--u-white); color: var(--u-carbon); }
   .u-plate, .u-close { background: var(--u-white); color: var(--u-carbon); }
   .u-cover-name, .u-close-h { color: var(--u-carbon); }
+}
+
+/* ── Las tintas vigentes (2 dic): arena / azul marino / mandarina ──────────
+   Elegidas por Diego. Sobrescriben las de arriba sin tocarlas: borrar este
+   bloque devuelve la página a la tinta #575892 y al ladrillo #A85334.
+   El mandarina no sostiene texto pequeño: ni blanco encima (3.4:1) ni él
+   sobre el papel (3:1). Por eso lo que va SOBRE un campo mandarina se
+   imprime en marino (-on-orange, 4.8:1) y el texto pequeño de acento usa la
+   segunda pasada (-orange-deep, 4.8:1 sobre el papel, 5.4:1 con blanco). */
+.umbra {
+  --u-ink:         #0F2D56;
+  --u-ink-deep:    #0A2040;
+  --u-orange:      #F05A28;
+  --u-orange-deep: #B8431A;
+  --u-orange-tint: #F9B79B;  /* trama del mandarina, para texto sobre el marino */
+  --u-on-orange:   #0A2040;
+  --u-cream:       #E8DCC9;
+  --u-cream-2:     #D6CAB6;
 }
