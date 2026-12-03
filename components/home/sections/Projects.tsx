@@ -37,17 +37,17 @@ export default function Projects({ openProject, toggleProject }: { openProject: 
               isOpen={openProject === "p1"}
               onToggle={() => toggleProject("p1")}
               delay={undefined}
-              descEn="French lighting e-commerce whose listings had wrong variants, materials, sizes and colour temperatures, so one in three orders came back. I audited and rebuilt the technical data of the 170-product Shopify catalog in French, with a Claude Code workflow that does one product in a single pass."
-              descEs="E-commerce francés de iluminación cuyos listings tenían variantes, materiales, medidas y temperaturas de color equivocadas, así que uno de cada tres pedidos volvía. Audité y reconstruí en francés los datos técnicos de su catálogo de 170 productos en Shopify, con un flujo en Claude Code que resuelve cada producto en una sola pasada."
+              descEn="French lighting e-commerce whose listings had wrong variants, materials, sizes and colour temperatures, so one in three orders came back. I audited and rebuilt the technical data of about 1,100 Shopify products in French, with a Claude Code workflow that does one product in a single pass."
+              descEs="E-commerce francés de iluminación cuyos listings tenían variantes, materiales, medidas y temperaturas de color equivocadas, así que uno de cada tres pedidos volvía. Audité y reconstruí en francés los datos técnicos de unos 1.100 productos de su tienda Shopify, con un flujo en Claude Code que resuelve cada producto en una sola pasada."
               resultsEn={[
                 "Return rate: 33% → 14% (April–June 2026)",
                 "Monthly sales: €30K → €45K",
-                "170 products audited, spec sheets in French",
+                "~1,100 products audited, spec sheets in French",
               ]}
               resultsEs={[
                 "Devoluciones: 33% → 14% (abril–junio 2026)",
                 "Ventas mensuales: €30K → €45K",
-                "170 productos auditados, fichas en francés",
+                "~1.100 productos auditados, fichas en francés",
               ]}
               imgSrc="/assets/projects/1.jpg"
               imgAlt="Luxarmonie dashboard"

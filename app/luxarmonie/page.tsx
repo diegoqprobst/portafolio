@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Case Study: Luxarmonie — Fix the Listing, Keep the Sale",
     description:
-      "A 170-product Shopify catalog audited and rebuilt in French. Returns 33% → 14%, monthly sales €30K → €45K, April–June 2026.",
+      "About 1,100 Shopify products audited and rebuilt in French. Returns 33% → 14%, monthly sales €30K → €45K, April–June 2026.",
     type: "article",
     url: "https://diegoquinde.com/luxarmonie",
   },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const stats = [
   { n: "33% → 14%", l: "Return rate, April – June 2026" },
   { n: "€30K → €45K", l: "Monthly sales, same period" },
-  { n: "170", l: "Products audited on Shopify" },
+  { n: "~1,100", l: "Products audited on Shopify" },
   { n: "7 → 1", l: "Passes to finish one product" },
 ];
 
@@ -86,11 +86,12 @@ export default function Page() {
           keep the sale.
         </h1>
         <p className="rv-lede">
-          Luxarmonie is a French e-commerce store for decorative lighting, with
-          around 170 products sourced from factories in China. Its listings had
-          the wrong variants, materials, sizes and colour temperatures, so
-          customers received something different from what they ordered. I
-          audited and rebuilt the technical data of the whole catalog in French.
+          Luxarmonie is a French e-commerce store for decorative lighting,
+          sourced from factories in China. Its listings had the wrong variants,
+          materials, sizes and colour temperatures, so customers received
+          something different from what they ordered. I audited and rebuilt the
+          technical data of about 1,100 products in French, and the data from
+          that audit became the base for processing the remaining 3,000 or so.
           Between April and June 2026, returns fell from 33% to 14% and monthly
           sales grew from €30K to €45K.
         </p>
@@ -131,7 +132,7 @@ export default function Page() {
               I stayed on for Spanish-language customer support.
             </p>
             <ul className="rv-list">
-              <li>Technical audit of the 170-product Shopify catalog</li>
+              <li>Technical audit of about 1,100 Shopify products</li>
               <li>Spec sheets and Shopify descriptions, written in French</li>
               <li>Variant matrices rebuilt against real SKUs</li>
               <li>The Claude Code workflow and standards guide behind it</li>

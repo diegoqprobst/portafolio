@@ -51,8 +51,8 @@ export const FEATURED_WORK: FeaturedWork[] = [
       es: "Auditoría de catálogo · Datos de producto · Flujo con IA",
     },
     outcome: {
-      en: "Rebuilt the technical data of a 170-product catalog; returns fell from 33% to 14% and monthly sales grew from €30K to €45K in three months.",
-      es: "Reconstruí los datos técnicos de un catálogo de 170 productos; las devoluciones bajaron de 33 % a 14 % y las ventas mensuales subieron de €30K a €45K en tres meses.",
+      en: "Rebuilt the technical data of about 1,100 products; returns fell from 33% to 14% and monthly sales grew from €30K to €45K in three months.",
+      es: "Reconstruí los datos técnicos de unos 1.100 productos; las devoluciones bajaron de 33 % a 14 % y las ventas mensuales subieron de €30K a €45K en tres meses.",
     },
     image: "/assets/projects/luxarmonie-audit.png",
     href: "/luxarmonie",
