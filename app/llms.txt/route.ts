@@ -41,8 +41,8 @@ GitHub: https://github.com/diegoqprobst
   committee-ready bid package aligned with municipal, IES and NFPA
   requirements.
 - [Luxarmonie Catalog Audit](https://diegoquinde.com/luxarmonie):
-  lighting e-commerce, France. A technical audit of a 170-product Shopify
-  catalog, rebuilt in French; returns fell from 33% to 14% and monthly sales
+  lighting e-commerce, France. A technical audit of about 1,100 Shopify
+  products, rebuilt in French; returns fell from 33% to 14% and monthly sales
   grew from €30K to €45K between April and June 2026.
 - [Wellness Commerce Sales Deck](https://diegoquinde.com/wellnova-sales-deck.pdf):
   healthcare B2B. A 14-slide decision deck connecting patient journey, revenue

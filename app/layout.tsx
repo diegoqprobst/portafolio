@@ -204,7 +204,7 @@ const JSON_LD = {
             url: `${SITE}/luxarmonie`,
             dateCreated: "2026",
             about:
-              "Technical audit of a 170-product lighting e-commerce catalog; returns fell from 33% to 14% and monthly sales grew from €30K to €45K between April and June 2026",
+              "Technical audit of about 1,100 products of a lighting e-commerce catalog; returns fell from 33% to 14% and monthly sales grew from €30K to €45K between April and June 2026",
             creator: { "@id": PERSON_ID },
           },
         },
