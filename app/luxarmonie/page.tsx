@@ -79,7 +79,7 @@ export default function Page() {
       </nav>
 
       <header className="rv-wrap rv-hero">
-        <p className="rv-eyebrow">Case study · Luxarmonie, France · March – June 2026</p>
+        <p className="rv-eyebrow">Case study · Luxarmonie, France · November 2025 – May 2026</p>
         <h1>
           Fix the listing,
           <br />
@@ -90,7 +90,8 @@ export default function Page() {
           sourced from factories in China. Its listings had the wrong variants,
           materials, sizes and colour temperatures, so customers received
           something different from what they ordered. I audited and rebuilt the
-          technical data of about 1,100 products in French, and the data from
+          technical data of about 1,100 products in French: roughly 170 a month
+          at first, then faster once the workflow was in place. The data from
           that audit became the base for processing the remaining 3,000 or so.
           Between April and June 2026, returns fell from 33% to 14% and monthly
           sales grew from €30K to €45K.
@@ -127,7 +128,7 @@ export default function Page() {
           <h2>My role</h2>
           <div className="rv-cols">
             <p>
-              Remote technical product specialist, from March 2026, working with
+              Remote technical product specialist, November 2025 to May 2026, working with
               the store&apos;s product manager. After the spec sheets were done
               I stayed on for Spanish-language customer support.
             </p>
