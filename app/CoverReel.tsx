@@ -18,6 +18,10 @@ const MOTION: Record<string, { clip?: string; poster?: string; frames?: string[]
     clip: "/assets/video/cover-loop.mp4",
     poster: "/assets/video/cover-loop-poster.jpg",
   },
+  "/saratoga": {
+    clip: "/assets/video/saratoga-loop.mp4",
+    poster: "/assets/video/saratoga-loop-poster.jpg",
+  },
 };
 
 function T({ en, es }: { en: React.ReactNode; es: React.ReactNode }) {
