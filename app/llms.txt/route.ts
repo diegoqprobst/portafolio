@@ -71,6 +71,16 @@ its certifications are placeholders.
 - [Free lumen calculator](https://diegoquinde.com/tools/lumen-calculator):
   required lumens and fixture count for a room.
 
+## Technical notes
+
+- [RSA-2048 in ODK and KoboToolbox encrypted forms](https://diegoquinde.com/notes/odk-rsa):
+  7 December 2026. An independent reading of the ODK XForms encryption
+  specification and the KoboToolbox code: submission keys are wrapped with
+  RSA and the specification has no way to declare another algorithm. Includes
+  a proposal for hybrid ML-KEM key wrapping. A draft, not reviewed by the ODK
+  or Kobo maintainers. Spanish version:
+  https://diegoquinde.com/notas/odk-rsa
+
 ## AI prototypes (hackathons, 2026)
 
 - Between Sessions — Agents, Everywhere (AI Tinkerers x OpenAI, Miami). A Slack
