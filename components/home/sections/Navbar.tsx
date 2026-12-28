@@ -41,7 +41,7 @@ export default function Navbar({ lang, setLangState, mobileOpen, setMobileOpen }
               </a>
             </li>
           </ul>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div className="nav-actions">
             <div className="lang-toggle">
               <button
                 className={`lang-btn${lang === "en" ? " active" : ""}`}
