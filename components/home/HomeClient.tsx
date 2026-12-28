@@ -10,6 +10,7 @@ import Clients from "@/components/home/sections/Clients";
 import Story from "@/components/home/sections/Story";
 import About from "@/components/home/sections/About";
 import Projects from "@/components/home/sections/Projects";
+import Datasheets from "@/components/home/sections/Datasheets";
 import Services from "@/components/home/sections/Services";
 import Testimonials from "@/components/home/sections/Testimonials";
 import LeadMagnet from "@/components/home/sections/LeadMagnet";
@@ -149,6 +150,7 @@ export default function HomeClient({ content }: { content?: HomeContent | null }
       <Story />
       <About metrics={metrics} aboutParasEn={aboutParasEn} aboutParasEs={aboutParasEs} />
       <Projects openProject={openProject} toggleProject={toggleProject} />
+      <Datasheets />
       <Services services={services} />
       <Testimonials />
       <LeadMagnet
