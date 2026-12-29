@@ -129,9 +129,25 @@ html:has(.lumen) body { background: oklch(96.5% 0.007 78); }
    tinta-sobre-ámbar oscuro, bien, pero el papel da más contraste de marca). */
 .lumen .btn-primary { color: var(--bg); }
 
+/* Las piezas flotantes del caos asoman por la derecha y en móvil ensanchaban el
+   viewport (409px a 390), y con él la barra fija. clip no crea scroll propio. */
+.lumen { overflow-x: clip; }
 /* Nav: el fondo oscuro hardcodeado (rgba(10,12,16,.82)) → glass de papel. */
 .lumen .nav { background: oklch(96.5% 0.007 78 / 0.82); }
 .lumen .nav-cta { color: var(--bg); }
+.lumen .nav-actions { display: flex; align-items: center; gap: 16px; }
+/* Logo + idiomas + CTA + menú suman 472px: por debajo el menú quedaba fuera
+   de la pantalla. El CTA se oculta; el menú ya enlaza a #contact. */
+@media (max-width: 480px) {
+  .lumen .nav-inner { padding: 0 16px; gap: 12px; }
+  .lumen .nav-actions { gap: 8px; }
+  .lumen .nav-cta { display: none; }
+  .lumen .lang-btn { min-height: 44px; }
+  .lumen .mobile-menu-btn { padding: 11px; margin-right: -11px; }
+}
+@media (max-width: 359px) {
+  .lumen .nav-logo { font-size: 20px; }
+}
 
 /* Skyline interactiva al fondo del hero. Altura en vh (estable), máscara que
    disuelve las cimas en el papel. z-index 0 → detrás del contenido (z-index 1).
