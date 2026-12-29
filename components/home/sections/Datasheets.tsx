@@ -97,12 +97,61 @@ export default function Datasheets() {
             ))}
           </ul>
 
+          <a
+            className="catalog-feature reveal"
+            href="/datasheets/Lumen-Studio_LED-Profile-Catalog.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="catalog-feature-media">
+              <Image
+                src="/assets/datasheets/profile-catalog.webp"
+                alt="Four pages of the LED profile catalog: cover, profile index, a profile page and a wallpanel page"
+                width={1920}
+                height={1080}
+                sizes="(max-width: 760px) calc(100vw - 48px), 640px"
+              />
+            </span>
+            <div className="catalog-feature-body">
+              <span className="catalog-feature-kicker">
+                <span data-en="">Client work · Revem, Ecuador</span>
+                <span data-es="">Trabajo para cliente · Revem, Ecuador</span>
+              </span>
+              <h3 className="catalog-feature-title">
+                <span data-en="">A 36-page profile catalog, built from one spreadsheet</span>
+                <span data-es="">Un catálogo de perfiles de 36 páginas, armado desde una hoja de cálculo</span>
+              </h3>
+              <span className="catalog-feature-text">
+                <span data-en="">
+                  32 aluminum LED profiles under 53 codes. Sections traced from the
+                  manufacturer&rsquo;s CAD at a stated scale, compatible strips worked out
+                  from each channel&rsquo;s inner width, and InDesign rebuilding every page
+                  in about five minutes when the data changes.
+                </span>
+                <span data-es="">
+                  32 perfiles de aluminio para cinta LED, con 53 códigos. Cortes tomados
+                  del CAD del fabricante a escala indicada, cintas compatibles calculadas
+                  según el ancho interior de cada perfil, e InDesign rearmando todas las
+                  páginas en unos cinco minutos cuando cambian los datos.
+                </span>
+              </span>
+              <span className="sheet-open">
+                <span data-en="">Open PDF, 36 pages</span>
+                <span data-es="">Abrir PDF, 36 páginas</span>
+              </span>
+            </div>
+          </a>
+
           <p className="sheets-note">
             <span data-en="">
-              Portfolio samples under the Lumen Studio name. Not products for sale.
+              The three datasheets are portfolio samples under the Lumen Studio name,
+              not products for sale. Catalog product data and codes © Revem; ambient
+              images are illustrative.
             </span>
             <span data-es="">
-              Muestras de portafolio con el nombre Lumen Studio. No son productos en venta.
+              Las tres fichas son muestras de portafolio con el nombre Lumen Studio, no
+              productos en venta. Datos y códigos del catálogo © Revem; las fotos de
+              ambiente son ilustrativas.
             </span>
           </p>
         </div>
