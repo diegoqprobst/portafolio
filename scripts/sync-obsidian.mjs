@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-// Sync Business OS (Insforge) → Obsidian vault (read-only mirror)
+// Sync Business OS (Postgres) → Obsidian vault (read-only mirror)
 //
 // Rutina de Claude: la corre Claude en local cuando se lo pides
 // ("sincroniza mi negocio a Obsidian"). Genera notas markdown con
@@ -12,26 +12,25 @@
 // ─────────────────────────────────────────────────────────────
 
 import nextEnv from "@next/env";
-import { createClient } from "@insforge/sdk";
+import pg from "pg";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
 nextEnv.loadEnvConfig(process.cwd());
 
 const VAULT = process.argv[2] || process.env.OBSIDIAN_VAULT_PATH;
-const INSFORGE_URL = process.env.INSFORGE_URL;
-const ANON = process.env.INSFORGE_ANON_KEY;
+const DATABASE_URL = process.env.DATABASE_URL;
 
 if (!VAULT) {
   console.error("Falta la ruta del vault. Pásala como argumento o define OBSIDIAN_VAULT_PATH en .env.local");
   process.exit(1);
 }
-if (!INSFORGE_URL) {
-  console.error("Falta INSFORGE_URL en .env.local");
+if (!DATABASE_URL) {
+  console.error("Falta DATABASE_URL en .env.local");
   process.exit(1);
 }
 
-const db = createClient({ baseUrl: INSFORGE_URL, anonKey: ANON }).database;
+const db = new pg.Pool({ connectionString: DATABASE_URL, max: 1 });
 const OUT = path.join(VAULT, "Business OS");
 
 // ── helpers ──────────────────────────────────────────────────
@@ -41,12 +40,13 @@ const esc = (s) => String(s ?? "").replace(/"/g, '\\"');
 const money = (n) =>
   new Intl.NumberFormat("es", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(Number(n) || 0);
 
+// `table` y `order` son constantes de este script. to_jsonb deja fechas y
+// números en el mismo formato que ve el panel.
 async function fetchAll(table, order) {
-  let q = db.from(table).select("*");
-  if (order) q = q.order(order, { ascending: false });
-  const { data, error } = await q;
-  if (error) throw new Error(`${table}: ${JSON.stringify(error)}`);
-  return data ?? [];
+  const { rows } = await db.query(
+    `select to_jsonb(t) as row from ${table} t${order ? ` order by t.${order} desc` : ""}`
+  );
+  return rows.map((r) => r.row);
 }
 
 async function write(rel, content) {
@@ -66,6 +66,7 @@ const [profileRows, clients, projects, goals, finance] = await Promise.all([
   fetchAll("finance_entries", "entry_date"),
 ]);
 const profile = profileRows[0] ?? {};
+await db.end();
 const clientById = new Map(clients.map((c) => [c.id, c.name]));
 
 // Limpiar SOLO la subcarpeta Business OS (para propagar borrados)
@@ -187,7 +188,7 @@ updated: ${stamp}
 
 > ${profile.tagline || ""}
 >
-> Espejo de solo lectura del Business OS (Insforge), generado por Claude el ${stamp}.
+> Espejo de solo lectura del Business OS, generado por Claude el ${stamp}.
 > **No edites aquí** — edita en el panel (diegoquinde.com/admin/business) y pide "sincroniza a Obsidian".
 
 ## 🔗 Secciones

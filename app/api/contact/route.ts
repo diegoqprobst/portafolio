@@ -1,12 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ZodError } from "zod";
-import { insforge } from "@/lib/insforge";
+import { insertRow } from "@/lib/db";
 import { contactMessageCreate } from "@/lib/schemas";
 import { checkPublicFormRateLimit } from "@/lib/rate-limit";
 import { sendEmail } from "@/lib/email";
 
 // Ruta PÚBLICA (no la cubre el middleware admin). Recibe el formulario de
-// contacto de la home, lo valida y lo guarda en Insforge.
+// contacto de la home, lo valida y lo guarda en la base.
 //
 // Defensas anti-spam: rate-limit por IP, honeypot, validación Zod con límites
 // de longitud. Sin auth (es un formulario público) pero acotado.
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid input" }, { status: 400 });
   }
 
-  const { error } = await insforge.database.from("contact_messages").insert([data]);
+  const { error } = await insertRow("contact_messages", data);
   if (error) {
     console.error("[contact.insert]", error);
     return NextResponse.json({ error: "No se pudo enviar el mensaje." }, { status: 500 });

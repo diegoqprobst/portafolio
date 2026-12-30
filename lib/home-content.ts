@@ -1,7 +1,7 @@
-import { insforge } from "@/lib/insforge";
+import { selectRows } from "@/lib/db";
 import type { HomeMetric, HomeService, HomeAbout } from "@/lib/home-defaults";
 
-// Lectura PÚBLICA del contenido editable de la home desde Insforge.
+// Lectura PÚBLICA del contenido editable de la home desde la base.
 //
 // Diseño defensivo: si la DB está caída, la tabla no existe, o un campo está
 // vacío, devolvemos null en ese campo y la home usa el DEFAULT correspondiente
@@ -40,10 +40,7 @@ function isService(x: unknown): x is HomeService {
 
 export async function getHomeContent(): Promise<HomeContent | null> {
   try {
-    const { data, error } = await insforge.database
-      .from("home_content")
-      .select("metrics, services, about_es, about_en")
-      .eq("id", 1);
+    const { data, error } = await selectRows("home_content", { id: 1 });
 
     if (error || !data?.[0]) return null;
 

@@ -9,6 +9,14 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
 
@@ -34,3 +42,15 @@ jobs:
           # data fetches fall back to static defaults when the DB is unreachable.
           JWT_SECRET: ci-placeholder-secret-not-used-in-prod
           ADMIN_PASSWORD_HASH: $2a$10$ciplaceholderhashvaluethatisnotusedxxxxxxxxxxxxxxxxxxx
+
+      - name: End-to-end against a throwaway database
+        env:
+          DATABASE_URL: postgresql://postgres:ci@localhost:5432/postgres
+          JWT_SECRET: ci-placeholder-secret-not-used-in-prod
+        run: |
+          db/setup.sh
+          if db/setup.sh; then echo "setup.sh must refuse a non-empty database"; exit 1; fi
+          export CV_FILE_ID=$(psql "$DATABASE_URL" -XAtqc "insert into files (bucket, name, mime, bytes) values ('cvs', 'cv.pdf', 'application/pdf', 'x') returning id")
+          npm run start > server.log 2>&1 &
+          for _ in $(seq 30); do curl -sf -o /dev/null http://localhost:3000/privacidad && break; sleep 1; done
+          node scripts/smoke.mjs || { tail -50 server.log; exit 1; }

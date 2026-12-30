@@ -24,7 +24,7 @@ export function badRequest(err: ZodError) {
 }
 
 /**
- * Logea un error de DB server-side (con todo el detalle del SDK de Insforge,
+ * Logea un error de DB server-side (con todo el detalle del driver,
  * que puede incluir nombres de tablas, hints de SQL, etc.) y devuelve un
  * payload genérico al cliente.
  *

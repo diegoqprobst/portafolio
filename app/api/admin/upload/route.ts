@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { insforge } from "@/lib/insforge";
+import { saveFile } from "@/lib/db";
 import { requireAdmin } from "@/lib/require-admin";
 import { dbError } from "@/lib/api-errors";
 
@@ -43,10 +43,10 @@ export async function POST(req: NextRequest) {
   }
 
   const ext = ALLOWED_EXT[file.type];
-  const path = `projects/${Date.now()}.${ext}`;
+  const name = `${Date.now()}.${ext}`;
 
-  const { data, error } = await insforge.storage.from("assets").upload(path, file);
-  if (error) return dbError("storage.upload", error);
+  const { data, error } = await saveFile("assets", name, file);
+  if (error) return dbError("files.upload", error);
 
-  return NextResponse.json({ url: (data as { url?: string })?.url ?? path });
+  return NextResponse.json({ url: `${req.nextUrl.origin}/api/files/${data}` });
 }
