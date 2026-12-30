@@ -46,6 +46,9 @@ await call("GET", "/api/admin/business/clients", { status: 307 }).catch((e) => {
   if (!/JSON/.test(e.message)) throw e;
 });
 
+// El panel siempre envía el registro completo al editar, y aquí igual: con Zod 4
+// un PUT parcial rellena los campos ausentes con su valor por defecto.
+
 // CRM: arrays, fechas, números y borrado suave
 const client = await call("POST", "/api/admin/business/clients", as({
   status: 201,
@@ -54,7 +57,7 @@ const client = await call("POST", "/api/admin/business/clients", as({
 assert.deepEqual(client.tags, ["uno", "dos, tres"]);
 assert.equal(client.value, 12.5);
 assert.equal(client.next_contact_at, "2027-01-05");
-await call("PUT", `/api/admin/business/clients/${client.id}`, as({ body: { next_contact_at: null, tags: [] } }));
+await call("PUT", `/api/admin/business/clients/${client.id}`, as({ body: { ...client, next_contact_at: null, tags: [] } }));
 const list = await call("GET", "/api/admin/business/clients", as());
 const updated = list.find((c) => c.id === client.id);
 assert.equal(updated.next_contact_at, null);
@@ -87,7 +90,7 @@ const lumen = await (await fetch(`${BASE}/lumen`)).text();
 assert.ok(lumen.includes("SMOKE-42"), "/lumen no muestra lo guardado en el panel");
 
 const project = await call("POST", "/api/admin/projects", as({ status: 201, body: { slug: "smoke", order: 9, tech_tags: ["x"] } }));
-await call("PUT", `/api/admin/projects/${project.id}`, as({ body: { title_en: "Hi" } }));
+await call("PUT", `/api/admin/projects/${project.id}`, as({ body: { ...project, title_en: "Hi" } }));
 await call("DELETE", `/api/admin/projects/${project.id}`, as());
 const unpublished = (await call("GET", "/api/admin/projects", as())).find((p) => p.id === project.id);
 assert.equal(unpublished.published, false);
