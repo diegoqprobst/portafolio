@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 //
 // Resiliente por diseño:
 //   - load() siempre baja `loading` en finally (antes, si fetch lanzaba, la UI
-//     quedaba en "Cargando..." para siempre — justo lo que pasaba si Insforge
+//     quedaba en "Cargando..." para siempre — justo lo que pasaba si la base
 //     se caía).
 //   - Captura errores y los expone en `error` para que la página muestre un
 //     estado de error con botón de reintento, en vez de una pantalla vacía.

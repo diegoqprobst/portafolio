@@ -2,7 +2,7 @@
 //   1. Fallback de render en HomeClient cuando la DB está vacía/caída.
 //   2. Estado inicial del editor /admin/home (para que arranque poblado).
 //
-// IMPORTANTE: este módulo NO importa nada del servidor (ni el SDK de Insforge),
+// IMPORTANTE: este módulo NO importa nada del servidor (ni el cliente de la base),
 // para que pueda usarse tanto en server components como en client components
 // sin arrastrar código de servidor al bundle del cliente.
 //

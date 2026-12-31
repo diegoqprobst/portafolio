@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { revalidatePath } from "next/cache";
-import { insforge } from "@/lib/insforge";
+import { updateRow } from "@/lib/db";
 import { requireAdmin } from "@/lib/require-admin";
 import { badRequest, dbError } from "@/lib/api-errors";
 import { portfolioProjectUpdate } from "@/lib/schemas";
@@ -20,7 +20,7 @@ export async function PUT(req: NextRequest, { params }: { params: Promise<{ id: 
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { error } = await insforge.database.from("projects").update(body).eq("id", id);
+  const { error } = await updateRow("projects", id, body);
   if (error) return dbError("projects.update", error);
   revalidatePath("/lumen");
   return NextResponse.json({ ok: true });
@@ -33,10 +33,7 @@ export async function DELETE(_: NextRequest, { params }: { params: Promise<{ id:
   if (unauthorized) return unauthorized;
 
   const { id } = await params;
-  const { error } = await insforge.database
-    .from("projects")
-    .update({ published: false })
-    .eq("id", id);
+  const { error } = await updateRow("projects", id, { published: false });
   if (error) return dbError("projects.unpublish", error);
   revalidatePath("/lumen");
   return NextResponse.json({ ok: true });

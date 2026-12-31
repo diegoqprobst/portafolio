@@ -58,7 +58,7 @@ export default function PrivacyPage() {
         preferencia que guardamos en tu navegador es el idioma (ES/EN).
       </Section>
       <Section title="Dónde se guardan">
-        Los envíos se almacenan en nuestra base de datos gestionada (InsForge) y
+        Los envíos se almacenan en nuestra base de datos gestionada (Neon) y
         el sitio se aloja en Vercel. No vendemos ni compartimos tus datos con
         terceros para marketing.
       </Section>
@@ -104,7 +104,7 @@ export default function PrivacyPage() {
         stored in your browser is your language (ES/EN).
       </Section>
       <Section title="Where it's stored">
-        Submissions are stored in our managed database (InsForge); the site is
+        Submissions are stored in our managed database (Neon); the site is
         hosted on Vercel. We never sell or share your data with third parties
         for marketing.
       </Section>

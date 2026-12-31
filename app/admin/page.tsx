@@ -66,7 +66,7 @@ export default function AdminDashboard() {
         <ol className="space-y-2 text-sm text-white/50 list-decimal list-inside">
           <li>
             Configura <code className="text-electric">.env.local</code> con{" "}
-            <code className="text-electric">INSFORGE_URL</code>,{" "}
+            <code className="text-electric">DATABASE_URL</code>,{" "}
             <code className="text-electric">JWT_SECRET</code> y{" "}
             <code className="text-electric">ADMIN_PASSWORD_HASH</code>
           </li>
@@ -76,7 +76,7 @@ export default function AdminDashboard() {
               node -e &quot;require(&apos;bcryptjs&apos;).hash(&apos;TU_PASS&apos;,12).then(console.log)&quot;
             </code>
           </li>
-          <li>Crea las tablas en Insforge y corre el seed inicial</li>
+          <li>Crea las tablas en una base nueva con <code className="text-electric">db/setup.sh</code></li>
           <li>
             Para el generador de CV agrega{" "}
             <code className="text-electric">ANTHROPIC_API_KEY</code>

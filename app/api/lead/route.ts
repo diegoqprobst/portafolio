@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ZodError } from "zod";
-import { insforge } from "@/lib/insforge";
+import { insertRow } from "@/lib/db";
 import { leadCreate } from "@/lib/schemas";
 import { checkPublicFormRateLimit } from "@/lib/rate-limit";
 import { sendEmail } from "@/lib/email";
 
-// Ruta PÚBLICA: captura el email del lead magnet (checklist) en Insforge.
+// Ruta PÚBLICA: captura el email del lead magnet (checklist) en la base.
 // Mismas defensas que /api/contact (rate-limit + honeypot + validación).
 
 function clientIp(req: NextRequest): string {
@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid input" }, { status: 400 });
   }
 
-  const { error } = await insforge.database.from("leads").insert([data]);
+  const { error } = await insertRow("leads", data);
   if (error) {
     console.error("[lead.insert]", error);
     return NextResponse.json({ error: "No se pudo registrar." }, { status: 500 });

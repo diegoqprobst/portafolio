@@ -25,7 +25,7 @@ import type { NextConfig } from "next";
 //   - script-src 'self' 'unsafe-inline'  → only same-origin + inline (no external
 //     script injection). Vercel Analytics is first-party (/_vercel/insights).
 //   - style-src 'unsafe-inline'           → Tailwind + React inline `style={}` attrs.
-//   - img-src https: data: blob:          → project images come from InsForge storage.
+//   - img-src https: data: blob:          → project images can be hosted anywhere.
 //   - object-src 'none', base-uri 'self', form-action 'self', frame-ancestors 'none'
 //     → kill plugin embeds, <base> hijacking, form exfiltration, and clickjacking.
 // No 'unsafe-eval' in production (React/Framer Motion don't need it). If a

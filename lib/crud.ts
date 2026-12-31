@@ -1,10 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ZodError, type ZodType } from "zod";
-import { insforge } from "@/lib/insforge";
+import { deleteRow, insertRow, selectRows, updateRow } from "@/lib/db";
 import { requireAdmin } from "@/lib/require-admin";
 import { badRequest, dbError } from "@/lib/api-errors";
 
-// Fábrica de handlers CRUD para una tabla de Insforge.
+// Fábrica de handlers CRUD para una tabla.
 // Comparada con la versión anterior, ahora:
 //   1. Verifica admin en TODO método (defense in depth — el middleware ya lo
 //      hace, pero esto evita que un matcher mal puesto deje rutas abiertas).
@@ -32,10 +32,7 @@ export function listCreate<C, U>(config: CrudConfig<C, U>) {
       const unauthorized = await requireAdmin();
       if (unauthorized) return unauthorized;
 
-      let q = insforge.database.from(table).select("*");
-      if (softDelete) q = q.is("deleted_at", null);
-      if (orderBy) q = q.order(orderBy.column, { ascending: orderBy.ascending ?? true });
-      const { data, error } = await q;
+      const { data, error } = await selectRows(table, { notDeleted: softDelete, orderBy });
       if (error) return dbError(`${table}.list`, error);
       return NextResponse.json(data ?? []);
     },
@@ -52,7 +49,7 @@ export function listCreate<C, U>(config: CrudConfig<C, U>) {
         return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
       }
 
-      const { data, error } = await insforge.database.from(table).insert([parsed]).select();
+      const { data, error } = await insertRow(table, parsed as object);
       if (error) return dbError(`${table}.insert`, error);
       return NextResponse.json(data?.[0] ?? {}, { status: 201 });
     },
@@ -77,7 +74,7 @@ export function updateDelete<C, U>(config: CrudConfig<C, U>) {
         return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
       }
 
-      const { error } = await insforge.database.from(table).update(parsed as object).eq("id", id);
+      const { error } = await updateRow(table, id, parsed as object);
       if (error) return dbError(`${table}.update`, error);
       return NextResponse.json({ ok: true });
     },
@@ -88,11 +85,8 @@ export function updateDelete<C, U>(config: CrudConfig<C, U>) {
 
       const { id } = await ctx.params;
       const { error } = softDelete
-        ? await insforge.database
-            .from(table)
-            .update({ deleted_at: new Date().toISOString() })
-            .eq("id", id)
-        : await insforge.database.from(table).delete().eq("id", id);
+        ? await updateRow(table, id, { deleted_at: new Date().toISOString() })
+        : await deleteRow(table, id);
       if (error) return dbError(`${table}.delete`, error);
       return NextResponse.json({ ok: true });
     },

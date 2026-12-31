@@ -26,10 +26,10 @@ resto del admin).
 
 ## Puesta en marcha
 
-1. **Crear las tablas en Insforge** (una sola vez):
+1. **Preparar la base** (una sola vez, con la base vacía):
 
    ```bash
-   npx @insforge/cli db import insforge/business.sql
+   DATABASE_URL=postgresql://... db/setup.sh
    ```
 
    Esto crea las tablas `business_profile`, `goals`, `clients`,
@@ -37,7 +37,7 @@ resto del admin).
    el panel no se vea vacío al empezar.
 
 2. **Variables de entorno** — las mismas que ya usa el admin
-   (`INSFORGE_URL`, `JWT_SECRET`, `ADMIN_PASSWORD_HASH`). No requiere nada nuevo.
+   (`DATABASE_URL`, `JWT_SECRET`, `ADMIN_PASSWORD_HASH`). No requiere nada nuevo.
 
 3. **Correr en local**:
 
@@ -50,7 +50,7 @@ resto del admin).
 
 ## Arquitectura
 
-- **Datos**: tablas en Insforge (Postgres). Esquema en `insforge/business.sql`.
+- **Datos**: Postgres en Neon, a través de `lib/db.ts`. Esquema en `insforge/business.sql`.
 - **API**: rutas REST en `app/api/admin/business/*`. El CRUD genérico vive en
   `lib/crud.ts` (listar/crear y actualizar/borrar), reutilizado por cada recurso.
 - **Tipos y helpers**: `lib/business.ts` (tipos, estados, formato de moneda, %).

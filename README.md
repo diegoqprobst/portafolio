@@ -9,7 +9,7 @@ proyectos, finanzas y metas del negocio.
 
 - **Next.js 15** (App Router) + **React 19** + **TypeScript** (strict)
 - **Tailwind CSS 3** · **Framer Motion** (animaciones) · **lucide-react** (iconos)
-- **InsForge** (Postgres + storage + SDK) como backend
+- **Neon** (Postgres) con el driver `pg` como backend
 - **jose** (JWT) + **bcryptjs** (auth admin) · **Zod** (validación) · **Upstash** (rate limit)
 - **@react-pdf/renderer** + Anthropic/OpenAI SDK (generador de CV con IA)
 - **Vercel** (hosting, git-conectado) + **Vercel Analytics** (cookieless)
@@ -32,10 +32,11 @@ app/
 components/
 ├── home/                     HomeClient, StorySection (sitio público)
 └── admin/                    UI del panel + useCollection (hook CRUD)
-lib/                          insforge, auth, crud, schemas, rate-limit, email, ai, business…
-insforge/
+lib/                          db, auth, crud, schemas, rate-limit, email, ai, business…
+db/                           setup.sh (base nueva) + tabla de archivos
+insforge/                     SQL de origen que usa db/setup.sh
 ├── schema.sql  business.sql  Esquema + semilla
-└── migrations/               Migraciones SQL (aplicación manual vía CLI)
+└── migrations/               Migraciones SQL (aplicación manual)
 ```
 
 ## Desarrollo local
@@ -55,30 +56,32 @@ Las esenciales:
 
 | Variable | Para qué |
 |---|---|
-| `INSFORGE_URL` | URL del backend InsForge |
-| `INSFORGE_API_KEY` | **Admin key** (`project_admin`, bypassa RLS). El servidor la usa para todo acceso a DB. **Requerida** — sin ella, RLS deniega todo. `npx @insforge/cli secrets get API_KEY` |
+| `DATABASE_URL` | Conexión a Postgres. **Requerida**. En Vercel la crea la integración de Neon |
 | `JWT_SECRET` | Firma de sesión admin (mín. 16 chars) |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD_HASH` | Credenciales del panel (`/admin/login`). Hash con bcryptjs |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | Generador de CV (opcional, al menos una) |
 | `RESEND_API_KEY` / `RESEND_FROM` | Email del lead magnet/contacto (opcional, degrada) |
 | `KV_REST_API_*` | Rate limiting Upstash (opcional, degrada) |
 
-## Base de datos (InsForge)
+## Base de datos (Neon)
 
-Todo el acceso a la DB es **server-side**; el navegador nunca habla con InsForge.
-Todas las tablas tienen **RLS activado** (deny al rol `anon`), por eso el servidor
-usa `INSFORGE_API_KEY` (rol `project_admin`, que bypassa RLS).
+Todo el acceso es **server-side** y pasa por `lib/db.ts`; el navegador nunca habla
+con la base. Sin `DATABASE_URL`, las páginas públicas usan el contenido por
+defecto; los formularios y el panel responden error.
 
-Migraciones: archivos SQL en `insforge/migrations/` (se aplican manualmente).
+Preparar una base **nueva** (se detiene si ya tiene tablas):
 
 ```bash
-npx @insforge/cli db query "$(cat insforge/migrations/00X_nombre.sql)"
-npx @insforge/cli db tables      # inspeccionar esquema en vivo
+DATABASE_URL=postgresql://... db/setup.sh
 ```
 
-> ⚠️ Si añades RLS o cambias el esquema, el orden importa: el servidor debe usar
-> `INSFORGE_API_KEY` **antes** de activar RLS, o el sitio en vivo (aún con la anon
-> key) queda denegado. Ver `insforge/migrations/007_rls_lockdown.sql`.
+Los cambios de esquema se aplican a mano con `psql "$DATABASE_URL" -f archivo.sql`.
+
+**Archivos:** las imágenes del panel y los PDFs de CV se guardan en la tabla
+`files` y se sirven en `/api/files/<id>`. Las imágenes son públicas; los CV piden
+sesión de admin.
+
+**Respaldo:** lo hace a diario el repositorio privado `portafolio-backups`.
 
 ## Panel admin / Business OS
 
