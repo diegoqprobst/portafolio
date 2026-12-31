@@ -118,8 +118,8 @@ export default function Datasheets() {
                 <span data-es="">Trabajo para cliente · Revem, Ecuador</span>
               </span>
               <h3 className="catalog-feature-title">
-                <span data-en="">A 36-page profile catalog, built from one spreadsheet</span>
-                <span data-es="">Un catálogo de perfiles de 36 páginas, armado desde una hoja de cálculo</span>
+                <span data-en="">A 37-page profile catalog, built from one spreadsheet</span>
+                <span data-es="">Un catálogo de perfiles de 37 páginas, armado desde una hoja de cálculo</span>
               </h3>
               <span className="catalog-feature-text">
                 <span data-en="">
@@ -136,8 +136,8 @@ export default function Datasheets() {
                 </span>
               </span>
               <span className="sheet-open">
-                <span data-en="">Open PDF, 36 pages</span>
-                <span data-es="">Abrir PDF, 36 páginas</span>
+                <span data-en="">Open PDF, 37 pages</span>
+                <span data-es="">Abrir PDF, 37 páginas</span>
               </span>
             </div>
           </a>
