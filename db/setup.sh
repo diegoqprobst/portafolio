@@ -22,7 +22,8 @@ fi
       insforge/migrations/003_*.sql insforge/migrations/004_*.sql \
       insforge/migrations/005_*.sql
   grep -v outbound_prospects insforge/migrations/007_*.sql
-  cat insforge/migrations/008_*.sql insforge/migrations/009_*.sql db/files.sql
+  cat insforge/migrations/008_*.sql insforge/migrations/009_*.sql db/files.sql \
+      db/rate_limits.sql
 } | psql "$DATABASE_URL" -Xq -v ON_ERROR_STOP=1 -1
 
 echo "Base lista: $(psql "$DATABASE_URL" -XAtq \

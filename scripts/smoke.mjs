@@ -116,4 +116,13 @@ if (process.env.CV_FILE_ID) {
   await call("GET", path, { status: 404 });
   assert.equal((await fetch(BASE + path, { headers: admin })).status, 200);
 }
-console.log("✓ formularios, panel, contenido y archivos funcionan");
+// Límite por IP: corta al pasarse y no afecta a otras IP
+const from = (ip) => ({ "x-forwarded-for": ip });
+const login = { email: "x@example.com", password: "mala" };
+await Promise.all(Array.from({ length: 5 }, () => call("POST", "/api/auth/login", { body: login, headers: from("203.0.113.1"), status: 401 })));
+await call("POST", "/api/auth/login", { body: login, headers: from("203.0.113.1"), status: 429 });
+await call("POST", "/api/auth/login", { body: login, headers: from("203.0.113.2"), status: 401 });
+await Promise.all(Array.from({ length: 8 }, () => call("POST", "/api/contact", { body: msg, headers: from("203.0.113.3") })));
+await call("POST", "/api/contact", { body: msg, headers: from("203.0.113.3"), status: 429 });
+
+console.log("✓ formularios, panel, contenido, archivos y límites funcionan");

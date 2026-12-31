@@ -98,6 +98,28 @@ export async function deleteRow(table: string, id: number | string): Promise<Res
   return run(`delete from ${ident(table)} where id = $1`, [id]);
 }
 
+// ── Límite de intentos ─────────────────────────────────────
+// Suma un intento y devuelve cuántos van en la ventana actual. Es una sola
+// sentencia, así dos peticiones simultáneas no pueden contar como una.
+export async function countHit(
+  key: string,
+  windowSeconds: number
+): Promise<Result<{ count: number; retry_after: number }>> {
+  const { data, error } = await run<{ count: number; retry_after: number }>(
+    `insert into rate_limits as r (key, count, reset_at)
+     values ($1, 1, now() + make_interval(secs => $2))
+     on conflict (key) do update set
+       count    = case when r.reset_at <= now() then 1 else r.count + 1 end,
+       reset_at = case when r.reset_at <= now() then excluded.reset_at else r.reset_at end
+     returning count, ceil(extract(epoch from reset_at - now()))::int as retry_after`,
+    [key, windowSeconds]
+  );
+  if (!data) return { data: null, error };
+  // Al abrir una ventana nueva, de paso se limpian las vencidas.
+  if (data[0]!.count === 1) await run("delete from rate_limits where reset_at <= now()");
+  return { data: data[0]!, error: null };
+}
+
 function definedKeys(row: object): string[] {
   return Object.entries(row)
     .filter(([, v]) => v !== undefined)
