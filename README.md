@@ -10,7 +10,7 @@ proyectos, finanzas y metas del negocio.
 - **Next.js 15** (App Router) + **React 19** + **TypeScript** (strict)
 - **Tailwind CSS 3** · **Framer Motion** (animaciones) · **lucide-react** (iconos)
 - **Neon** (Postgres) con el driver `pg` como backend
-- **jose** (JWT) + **bcryptjs** (auth admin) · **Zod** (validación) · **Upstash** (rate limit)
+- **jose** (JWT) + **bcryptjs** (auth admin) · **Zod** (validación)
 - **@react-pdf/renderer** + Anthropic/OpenAI SDK (generador de CV con IA)
 - **Vercel** (hosting, git-conectado) + **Vercel Analytics** (cookieless)
 
@@ -61,7 +61,6 @@ Las esenciales:
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD_HASH` | Credenciales del panel (`/admin/login`). Hash con bcryptjs |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` | Generador de CV (opcional, al menos una) |
 | `RESEND_API_KEY` / `RESEND_FROM` | Email del lead magnet/contacto (opcional, degrada) |
-| `KV_REST_API_*` | Rate limiting Upstash (opcional, degrada) |
 
 ## Base de datos (Neon)
 
